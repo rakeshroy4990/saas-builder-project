@@ -1,11 +1,10 @@
 import type { PageConfig } from '../../core/types/PageConfig';
 import { hospitalPublicChromeTop, hospitalSiteFooter } from './hospitalPublicChrome';
+import { sectionNavItemActive, sectionNavItemInactive, sectionNavShell } from './sectionNavStyles';
 
 const prescriptionNavButtonStyles = {
-  active:
-    'w-full rounded-full bg-brand-600 px-4 py-2.5 text-left text-sm font-semibold text-white shadow-sm shadow-brand-900/10',
-  inactive:
-    'w-full rounded-full px-4 py-2.5 text-left text-sm font-medium text-ink-700 transition-colors hover:bg-brand-50 hover:text-brand-800'
+  active: sectionNavItemActive,
+  inactive: sectionNavItemInactive
 };
 
 function prescriptionNavButton(
@@ -60,7 +59,7 @@ export const hospitalPrescriptionsPage: PageConfig = {
         id: 'hospital-prescriptions-content-shell',
         type: 'container',
         config: {
-          layout: { type: 'grid', grid: ['grid', 'grid-cols-12', 'gap-4', 'items-start'] },
+          layout: { type: 'grid', grid: ['grid', 'min-w-0', 'grid-cols-12', 'gap-4', 'items-start'] },
           styles: { utilityClasses: 'w-full flex-1 min-h-0' },
           children: [
             {
@@ -69,7 +68,7 @@ export const hospitalPrescriptionsPage: PageConfig = {
               config: {
                 styles: {
                   utilityClasses:
-                    'col-span-12 lg:col-span-2 rounded-2xl border border-line bg-surface p-2.5 space-y-1 shadow-tile'
+                    sectionNavShell
                 },
                 children: [
                   prescriptionNavButton(
@@ -106,7 +105,7 @@ export const hospitalPrescriptionsPage: PageConfig = {
               type: 'container',
               config: {
                 styles: {
-                  utilityClasses: 'col-span-12 lg:col-span-10 rounded-2xl border border-line bg-surface p-4 sm:p-6 shadow-tile'
+                  utilityClasses: 'col-span-12 min-w-0 lg:col-span-10 rounded-2xl border border-line bg-surface p-4 sm:p-6 shadow-tile'
                 },
                 children: [
                   {

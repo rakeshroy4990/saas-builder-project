@@ -28,6 +28,7 @@ import {
 import { buildDoctorsByDepartmentListConfig } from './homeDoctorListConfig';
 import { buildLocaleOnboardingButtons } from './localeOnboardingConfig';
 import { triageSoftBlockPopupPage } from './triagePopupPage';
+import { sectionNavItemActive, sectionNavItemInactive, sectionNavShell } from './sectionNavStyles';
 import { hospitalTriagePage } from './triagePage';
 import { hospitalAppointmentGrowthPopupPage } from './appointmentGrowthPopupPage';
 const todayDateInputValue = new Date().toISOString().split('T')[0] ?? '';
@@ -508,7 +509,7 @@ export const hospitalPages: PageConfig[] = [
           id: 'hospital-dashboard-content-shell',
           type: 'container',
           config: {
-            layout: { type: 'grid', grid: ['grid', 'grid-cols-12', 'gap-4', 'items-start'] },
+            layout: { type: 'grid', grid: ['grid', 'min-w-0', 'grid-cols-12', 'gap-4', 'items-start'] },
             styles: { utilityClasses: 'w-full flex-1 min-h-0' },
             children: [
               {
@@ -517,7 +518,7 @@ export const hospitalPages: PageConfig[] = [
                 config: {
                   styles: {
                     utilityClasses:
-                      'col-span-12 lg:col-span-2 rounded-2xl border border-line bg-surface p-2.5 space-y-1 shadow-tile'
+                      sectionNavShell
                   },
                   children: [
                     {
@@ -533,7 +534,7 @@ export const hospitalPages: PageConfig[] = [
                         i18nKey: 'dashboard.nav.appointments',
                         styles: {
                           utilityClasses:
-                            'w-full rounded-full bg-brand-600 px-4 py-2.5 text-left text-sm font-semibold text-white shadow-sm shadow-brand-900/10'
+                            sectionNavItemActive
                         },
                         click: {
                           actionId: 'require-hospital-dashboard-session',
@@ -560,7 +561,7 @@ export const hospitalPages: PageConfig[] = [
                         i18nKey: 'dashboard.nav.appointments',
                         styles: {
                           utilityClasses:
-                            'w-full rounded-full px-4 py-2.5 text-left text-sm font-medium text-ink-700 transition-colors hover:bg-brand-50 hover:text-brand-800'
+                            sectionNavItemInactive
                         },
                         click: {
                           actionId: 'require-hospital-dashboard-session',
@@ -592,7 +593,7 @@ export const hospitalPages: PageConfig[] = [
                         wrapLabel: true,
                         styles: {
                           utilityClasses:
-                            'w-full rounded-full bg-brand-600 px-4 py-2.5 text-left text-sm font-semibold text-white shadow-sm shadow-brand-900/10'
+                            sectionNavItemActive
                         },
                         click: {
                           actionId: 'require-hospital-dashboard-session',
@@ -626,7 +627,7 @@ export const hospitalPages: PageConfig[] = [
                         wrapLabel: true,
                         styles: {
                           utilityClasses:
-                            'w-full rounded-full px-4 py-2.5 text-left text-sm font-medium text-ink-700 transition-colors hover:bg-brand-50 hover:text-brand-800'
+                            sectionNavItemInactive
                         },
                         click: {
                           actionId: 'require-hospital-dashboard-session',
@@ -658,7 +659,7 @@ export const hospitalPages: PageConfig[] = [
                         i18nKey: 'dashboard.nav.administration',
                         styles: {
                           utilityClasses:
-                            'w-full rounded-full bg-brand-600 px-4 py-2.5 text-left text-sm font-semibold text-white shadow-sm shadow-brand-900/10'
+                            sectionNavItemActive
                         },
                         click: {
                           actionId: 'require-hospital-dashboard-session',
@@ -688,7 +689,7 @@ export const hospitalPages: PageConfig[] = [
                         i18nKey: 'dashboard.nav.administration',
                         styles: {
                           utilityClasses:
-                            'w-full rounded-full px-4 py-2.5 text-left text-sm font-medium text-ink-700 transition-colors hover:bg-brand-50 hover:text-brand-800'
+                            sectionNavItemInactive
                         },
                         click: {
                           actionId: 'require-hospital-dashboard-session',
@@ -715,7 +716,7 @@ export const hospitalPages: PageConfig[] = [
                 id: 'hospital-dashboard-main',
                 type: 'container',
                 config: {
-                  styles: { utilityClasses: 'col-span-12 lg:col-span-10 rounded-2xl border border-line bg-surface p-4 sm:p-6 shadow-tile space-y-4' },
+                  styles: { utilityClasses: 'col-span-12 min-w-0 lg:col-span-10 rounded-2xl border border-line bg-surface p-4 sm:p-6 shadow-tile space-y-4' },
                   children: [
                     {
                       id: 'hospital-dashboard-panel-appointments',
@@ -961,7 +962,7 @@ export const hospitalPages: PageConfig[] = [
                       },
                       config: {
                         i18nKey: 'dashboard.appointments.empty',
-                        styles: { utilityClasses: 'text-sm text-ink-500' }
+                        styles: { utilityClasses: 'block w-full text-sm leading-relaxed text-ink-500' }
                       }
                     },
                     {
@@ -980,7 +981,7 @@ export const hospitalPages: PageConfig[] = [
                         itemTemplate: {
                           layout: {
                             type: 'flex',
-                            flex: ['flex', 'flex-row', 'items-start', 'justify-between', 'gap-3']
+                            flex: ['flex', 'flex-col', 'items-stretch', 'gap-3', 'sm:flex-row', 'sm:items-start', 'sm:justify-between']
                           },
                           styles: { utilityClasses: 'mb-3 rounded-2xl border border-line bg-ink-50 p-3' },
                           children: [
@@ -1302,7 +1303,7 @@ export const hospitalPages: PageConfig[] = [
                                   config: {
                                     i18nKey: 'common.next',
                                     disabled: true,
-                                    styles: { styleTemplate: 'hosp.popup.button.disabled' }
+                                    styles: { styleTemplate: 'hosp.button.disabled' }
                                   }
                                 }
                               ]
@@ -1960,7 +1961,7 @@ export const hospitalPages: PageConfig[] = [
           id: 'hospital-blog-main',
           type: 'container',
           config: {
-            styles: { utilityClasses: 'w-full flex-1 min-h-0 flex flex-col gap-6 px-4 py-6 max-w-6xl mx-auto' },
+            styles: { utilityClasses: 'w-full min-w-0 flex-1 min-h-0 flex flex-col gap-6 py-2 sm:py-6 max-w-6xl mx-auto' },
             children: [
               {
                 id: 'hospital-blog-heading',
@@ -2156,7 +2157,7 @@ export const hospitalPages: PageConfig[] = [
           id: 'hospital-blog-article-main',
           type: 'container',
           config: {
-            styles: { utilityClasses: 'w-full flex-1 min-h-0 flex flex-col gap-6 px-4 py-6 max-w-3xl mx-auto' },
+            styles: { utilityClasses: 'w-full min-w-0 flex-1 min-h-0 flex flex-col gap-6 py-2 sm:py-6 max-w-3xl mx-auto' },
             children: [
               {
                 id: 'hospital-blog-article-back',
@@ -2394,7 +2395,7 @@ export const hospitalPages: PageConfig[] = [
                 id: 'hospital-login-popup-identity-row',
                 type: 'container',
                 config: {
-                  layout: { type: 'flex', flex: ['flex', 'items-center', 'gap-3'] },
+                  layout: { type: 'flex', flex: ['flex', 'flex-col', 'items-stretch', 'gap-1.5', 'sm:flex-row', 'sm:items-center', 'sm:gap-3'] },
                   children: [
                     {
                       id: 'hospital-login-popup-identity-label',
@@ -2436,7 +2437,7 @@ export const hospitalPages: PageConfig[] = [
                 id: 'hospital-login-popup-password-row',
                 type: 'container',
                 config: {
-                  layout: { type: 'flex', flex: ['flex', 'items-center', 'gap-3'] },
+                  layout: { type: 'flex', flex: ['flex', 'flex-col', 'items-stretch', 'gap-1.5', 'sm:flex-row', 'sm:items-center', 'sm:gap-3'] },
                   children: [
                     {
                       id: 'hospital-login-popup-password-label',
@@ -2748,7 +2749,7 @@ export const hospitalPages: PageConfig[] = [
                 id: 'hospital-register-popup-first-name-row',
                 type: 'container',
                 config: {
-                  layout: { type: 'flex', flex: ['flex', 'items-center', 'gap-3'] },
+                  layout: { type: 'flex', flex: ['flex', 'flex-col', 'items-stretch', 'gap-1.5', 'sm:flex-row', 'sm:items-center', 'sm:gap-3'] },
                   children: [
                     {
                       id: 'hospital-register-popup-first-name-label',
@@ -2772,7 +2773,7 @@ export const hospitalPages: PageConfig[] = [
                 id: 'hospital-register-popup-last-name-row',
                 type: 'container',
                 config: {
-                  layout: { type: 'flex', flex: ['flex', 'items-center', 'gap-3'] },
+                  layout: { type: 'flex', flex: ['flex', 'flex-col', 'items-stretch', 'gap-1.5', 'sm:flex-row', 'sm:items-center', 'sm:gap-3'] },
                   children: [
                     {
                       id: 'hospital-register-popup-last-name-label',
@@ -2796,7 +2797,7 @@ export const hospitalPages: PageConfig[] = [
                 id: 'hospital-register-popup-email-row',
                 type: 'container',
                 config: {
-                  layout: { type: 'flex', flex: ['flex', 'items-center', 'gap-3'] },
+                  layout: { type: 'flex', flex: ['flex', 'flex-col', 'items-stretch', 'gap-1.5', 'sm:flex-row', 'sm:items-center', 'sm:gap-3'] },
                   children: [
                     {
                       id: 'hospital-register-popup-email-label',
@@ -2820,7 +2821,7 @@ export const hospitalPages: PageConfig[] = [
                 id: 'hospital-register-popup-password-row',
                 type: 'container',
                 config: {
-                  layout: { type: 'flex', flex: ['flex', 'items-center', 'gap-3'] },
+                  layout: { type: 'flex', flex: ['flex', 'flex-col', 'items-stretch', 'gap-1.5', 'sm:flex-row', 'sm:items-center', 'sm:gap-3'] },
                   children: [
                     {
                       id: 'hospital-register-popup-password-label',
@@ -2845,7 +2846,7 @@ export const hospitalPages: PageConfig[] = [
                 id: 'hospital-register-popup-address-row',
                 type: 'container',
                 config: {
-                  layout: { type: 'flex', flex: ['flex', 'items-center', 'gap-3'] },
+                  layout: { type: 'flex', flex: ['flex', 'flex-col', 'items-stretch', 'gap-1.5', 'sm:flex-row', 'sm:items-center', 'sm:gap-3'] },
                   children: [
                     {
                       id: 'hospital-register-popup-address-label',
@@ -2869,7 +2870,7 @@ export const hospitalPages: PageConfig[] = [
                 id: 'hospital-register-popup-gender-row',
                 type: 'container',
                 config: {
-                  layout: { type: 'flex', flex: ['flex', 'items-center', 'gap-3'] },
+                  layout: { type: 'flex', flex: ['flex', 'flex-col', 'items-stretch', 'gap-1.5', 'sm:flex-row', 'sm:items-center', 'sm:gap-3'] },
                   children: [
                     {
                       id: 'hospital-register-popup-gender-label',
@@ -2904,7 +2905,7 @@ export const hospitalPages: PageConfig[] = [
                 id: 'hospital-register-popup-mobile-row',
                 type: 'container',
                 config: {
-                  layout: { type: 'flex', flex: ['flex', 'items-center', 'gap-3'] },
+                  layout: { type: 'flex', flex: ['flex', 'flex-col', 'items-stretch', 'gap-1.5', 'sm:flex-row', 'sm:items-center', 'sm:gap-3'] },
                   children: [
                     {
                       id: 'hospital-register-popup-mobile-label',
@@ -2928,7 +2929,7 @@ export const hospitalPages: PageConfig[] = [
                 id: 'hospital-register-popup-role-row',
                 type: 'container',
                 config: {
-                  layout: { type: 'flex', flex: ['flex', 'items-center', 'gap-3'] },
+                  layout: { type: 'flex', flex: ['flex', 'flex-col', 'items-stretch', 'gap-1.5', 'sm:flex-row', 'sm:items-center', 'sm:gap-3'] },
                   children: [
                     {
                       id: 'hospital-register-popup-role-label',
@@ -2986,7 +2987,7 @@ export const hospitalPages: PageConfig[] = [
                   }
                 },
                 config: {
-                  layout: { type: 'flex', flex: ['flex', 'items-center', 'gap-3'] },
+                  layout: { type: 'flex', flex: ['flex', 'flex-col', 'items-stretch', 'gap-1.5', 'sm:flex-row', 'sm:items-center', 'sm:gap-3'] },
                   styles: { utilityClasses: 'min-w-0' },
                   children: [
                     {
@@ -3031,7 +3032,7 @@ export const hospitalPages: PageConfig[] = [
                   }
                 },
                 config: {
-                  layout: { type: 'flex', flex: ['flex', 'items-center', 'gap-3'] },
+                  layout: { type: 'flex', flex: ['flex', 'flex-col', 'items-stretch', 'gap-1.5', 'sm:flex-row', 'sm:items-center', 'sm:gap-3'] },
                   styles: { utilityClasses: 'min-w-0' },
                   children: [
                     {
@@ -3066,7 +3067,7 @@ export const hospitalPages: PageConfig[] = [
                   }
                 },
                 config: {
-                  layout: { type: 'flex', flex: ['flex', 'items-center', 'gap-3'] },
+                  layout: { type: 'flex', flex: ['flex', 'flex-col', 'items-stretch', 'gap-1.5', 'sm:flex-row', 'sm:items-center', 'sm:gap-3'] },
                   styles: { utilityClasses: 'min-w-0' },
                   children: [
                     {
@@ -3101,7 +3102,7 @@ export const hospitalPages: PageConfig[] = [
                   }
                 },
                 config: {
-                  layout: { type: 'flex', flex: ['flex', 'items-center', 'gap-3'] },
+                  layout: { type: 'flex', flex: ['flex', 'flex-col', 'items-stretch', 'gap-1.5', 'sm:flex-row', 'sm:items-center', 'sm:gap-3'] },
                   styles: { utilityClasses: 'min-w-0' },
                   children: [
                     {
@@ -3445,7 +3446,7 @@ export const hospitalPages: PageConfig[] = [
                 id: 'hospital-reset-password-popup-email-row',
                 type: 'container',
                 config: {
-                  layout: { type: 'flex', flex: ['flex', 'items-center', 'gap-6'] },
+                  layout: { type: 'flex', flex: ['flex', 'flex-col', 'items-stretch', 'gap-1.5', 'sm:flex-row', 'sm:items-center', 'sm:gap-6'] },
                   children: [
                     {
                       id: 'hospital-reset-password-popup-email-label',
@@ -3473,7 +3474,7 @@ export const hospitalPages: PageConfig[] = [
                 id: 'hospital-reset-password-popup-old-row',
                 type: 'container',
                 config: {
-                  layout: { type: 'flex', flex: ['flex', 'items-center', 'gap-6'] },
+                  layout: { type: 'flex', flex: ['flex', 'flex-col', 'items-stretch', 'gap-1.5', 'sm:flex-row', 'sm:items-center', 'sm:gap-6'] },
                   children: [
                     {
                       id: 'hospital-reset-password-popup-old-label',
@@ -3502,7 +3503,7 @@ export const hospitalPages: PageConfig[] = [
                 id: 'hospital-reset-password-popup-new-row',
                 type: 'container',
                 config: {
-                  layout: { type: 'flex', flex: ['flex', 'items-center', 'gap-6'] },
+                  layout: { type: 'flex', flex: ['flex', 'flex-col', 'items-stretch', 'gap-1.5', 'sm:flex-row', 'sm:items-center', 'sm:gap-6'] },
                   children: [
                     {
                       id: 'hospital-reset-password-popup-new-label',
@@ -3531,7 +3532,7 @@ export const hospitalPages: PageConfig[] = [
                 id: 'hospital-reset-password-popup-confirm-row',
                 type: 'container',
                 config: {
-                  layout: { type: 'flex', flex: ['flex', 'items-center', 'gap-6'] },
+                  layout: { type: 'flex', flex: ['flex', 'flex-col', 'items-stretch', 'gap-1.5', 'sm:flex-row', 'sm:items-center', 'sm:gap-6'] },
                   children: [
                     {
                       id: 'hospital-reset-password-popup-confirm-label',
@@ -4306,7 +4307,7 @@ export const hospitalPages: PageConfig[] = [
           id: 'hospital-chat-main',
           type: 'container',
           config: {
-            styles: { utilityClasses: 'w-full flex-1 min-h-0 flex flex-col px-4 sm:px-6 md:px-8 py-6' },
+            styles: { utilityClasses: 'w-full min-w-0 flex-1 min-h-0 flex flex-col py-2 sm:py-6' },
             children: [
               {
                 id: 'hospital-chat-page-patient-quicklinks',

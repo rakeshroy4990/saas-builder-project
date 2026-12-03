@@ -1,6 +1,7 @@
 {
   "nav": {
     "menu": "मेनू",
+    "closeMenu": "मेनू बंद करें",
     "home": "होम",
     "dashboard": "डैशबोर्ड",
     "analytics": "क्लिनिक एनालिटिक्स",
@@ -16,7 +17,25 @@
     "accountMenuTitle": "खाता मेनू — प्रोफ़ाइल, स्थिति, साइन आउट",
     "language": "भाषा",
     "languageHint": "इंटरफ़ेस भाषा चुनें",
-    "account": "खाता"
+    "account": "खाता",
+    "iconCaption": {
+      "appointments": "भेंट",
+      "analytics": "विश्लेषण",
+      "workingSlots": "समय",
+      "administration": "एडमिन",
+      "devices": "डिवाइस",
+      "growth": "वृद्धि",
+      "triage": "लक्षण",
+      "validatePrescription": "जाँच",
+      "recommendedDosage": "खुराक",
+      "viewPrescription": "देखें",
+      "uploadPrescription": "अपलोड",
+      "profile": "प्रोफ़ाइल",
+      "inactiveAccount": "निष्क्रिय",
+      "dashboard": "डैशबोर्ड",
+      "prescription": "नुस्खे",
+      "aiDiagnosis": "एआई"
+    }
   },
   "notifications": {
     "title": "सूचनाएँ",

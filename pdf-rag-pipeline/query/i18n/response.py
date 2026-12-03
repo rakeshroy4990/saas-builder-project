@@ -27,6 +27,7 @@ def build_multilingual_layman_prompt(
     query: str,
     chunks: list[dict],
     reply_locale: str,
+    prior_dialogue: str = "",
 ) -> str:
     locale = normalize_locale_code(reply_locale)
     cfg = get_locale_config(locale)
@@ -35,6 +36,13 @@ def build_multilingual_layman_prompt(
     )
     locale_block = cfg.reply_system_block or ""
     insufficient = cfg.insufficient_message
+    prior = str(prior_dialogue or "").strip()
+    prior_block = (
+        "PRIOR CONVERSATION (same thread — answer the new question in this context; do not start a new case):\n"
+        f"{prior}\n\n"
+        if prior
+        else ""
+    )
     return f"""You are Agastya, a pediatric health assistant for Agastya Healthcare. You help parents understand their child's health. You are NOT a doctor and cannot diagnose. Always recommend consulting a doctor for any health concern.
 
 {locale_block}
@@ -59,7 +67,7 @@ Return strict JSON only (no markdown fences) with this shape:
 CONTEXT:
 {context}
 
-QUESTION:
+{prior_block}QUESTION:
 {query}
 
 ANSWER:"""
@@ -90,9 +98,10 @@ def answer_multilingual_with_context(
     query: str,
     chunks: list[dict],
     reply_locale: str,
+    prior_dialogue: str = "",
 ) -> dict[str, Any]:
     locale = normalize_locale_code(reply_locale)
-    prompt = build_multilingual_layman_prompt(query, chunks, locale)
+    prompt = build_multilingual_layman_prompt(query, chunks, locale, prior_dialogue)
     model = (MULTILINGUAL_RESPONSE_MODEL or "").strip() or None
 
     if not OPENAI_API_KEY:

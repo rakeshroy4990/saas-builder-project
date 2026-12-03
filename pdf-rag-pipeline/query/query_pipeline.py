@@ -17,6 +17,11 @@ from config.settings import (
     LLM_PROVIDER,
 )
 from query.context_assembler import assemble_context, context_tokens, trim_chunks
+from query.conversation_context import (
+    build_effective_question as _build_effective_question,
+    format_prior_dialogue as _format_prior_dialogue,
+    history_pairs as _history_pairs,
+)
 from query.audience_classifier import infer_user_audience
 from query.intent_classifier import infer_allowed_topics
 from query.keyword_extractor import extract_keywords
@@ -430,34 +435,6 @@ def _extract_images_for_response(chunk: dict) -> list[dict]:
     return [img for img in out if img.get("url")]
 
 
-def _history_pairs(history: Optional[list]) -> list[tuple[str, str]]:
-    pairs: list[tuple[str, str]] = []
-    for item in history or []:
-        if isinstance(item, dict):
-            role    = str(item.get("Role") or item.get("role") or "").strip().lower()
-            content = str(item.get("Content") or item.get("content") or "").strip()
-        else:
-            role    = str(getattr(item, "role", "")).strip().lower()
-            content = str(getattr(item, "content", "")).strip()
-        if content:
-            pairs.append((role or "user", content))
-    return pairs
-
-
-def _build_effective_question(user_query: str, history: Optional[list]) -> str:
-    latest = str(user_query or "").strip()
-    if not history:
-        return latest
-    turns = _history_pairs(history)[-6:]
-    if not turns:
-        return latest
-    user_turns = [content for role, content in turns if role in {"user", "patient"}]
-    if not user_turns:
-        return latest
-    transcript = " ".join(user_turns[-3:])
-    return f"{transcript} {latest}".strip()
-
-
 def _build_cache_query_key(user_query: str) -> str:
     return str(user_query or "").strip()
 
@@ -590,6 +567,7 @@ async def handle_query(
         rq = await asyncio.to_thread(translate_to_english, user_query, resolved_reply_locale)
     retrieval_seed = rq if rq else user_query
     effective_question = _build_effective_question(retrieval_seed, history)
+    prior_dialogue = _format_prior_dialogue(history)
     cache_query_key = _build_cache_query_key(user_query)
     conv_key = str(conversation_id or "").strip()
     hist_fp = _history_fingerprint(history)
@@ -900,7 +878,7 @@ async def handle_query(
             async def _llm_stream_worker() -> dict:
                 try:
                     prompt = _build_stream_plain_prompt(
-                        user_query, focused_selected, audience
+                        user_query, focused_selected, audience, prior_dialogue
                     )
                     print(f"LLM_CALL_START={time.perf_counter() - query_t0:.3f}s")
                     raw_parts: list[str] = []
@@ -931,6 +909,7 @@ async def handle_query(
                         user_query,
                         focused_selected,
                         audience,
+                        prior_dialogue,
                     )
                     ans_fb = str(result.get("answer", "") or "")
                     step = 160
@@ -1039,10 +1018,14 @@ async def handle_query(
                     user_query,
                     focused_selected,
                     resolved_reply_locale,
+                    prior_dialogue,
                 )
             else:
                 llm_result = answer_with_context(
-                    user_query, focused_selected, audience=audience
+                    user_query,
+                    focused_selected,
+                    audience=audience,
+                    prior_dialogue=prior_dialogue,
                 )
 
     with _perf_span(trace, "response_format"):

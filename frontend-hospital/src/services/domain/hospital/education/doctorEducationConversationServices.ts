@@ -19,6 +19,7 @@ import {
   type EducationClinicalAttachment
 } from './educationClinicalAttachments';
 import { usePopupStore } from '../../../../store/usePopupStore';
+import { resolveIncludeConversationHistory } from './educationConversationTurn';
 
 type EducationViewMode = 'flashcards' | 'conversation';
 type ConversationFigure = {
@@ -392,8 +393,8 @@ function truncateAiChatHistoryContent(content: string): string {
 
 /**
  * Prior turns only for the chat API (excludes the trailing user message — it duplicates `message`).
- * When `includeHistory` is false, sends [] so new questions / prescription flow do not attach huge threads.
- * When true (e.g. follow-up chip), sends up to 12 prior turns with per-message truncation for validation.
+ * When `includeHistory` is false, sends [] so an explicit fresh retrieval does not attach the thread.
+ * Otherwise sends up to 12 prior turns with per-message truncation for validation.
  */
 function buildConversationHistory(
   session: ConversationSession,
@@ -666,7 +667,6 @@ export const doctorEducationConversationHospitalServices: ServiceDefinition[] = 
       const prev = getEducationState(appStore);
       const draft = String(request.data?.question ?? prev.conversationDraft ?? '').trim();
       const replaceUserMessageId = String(request.data?.replaceUserMessageId ?? '').trim();
-      const includeHistory = Boolean(request.data?.includeHistory);
       const retrievalQuestion = String(request.data?.retrievalQuestion ?? '').trim();
       const userDisplayContent = String(request.data?.userDisplayContent ?? '').trim();
       const autoAttachmentPrompt = Boolean(request.data?.autoAttachmentPrompt);
@@ -705,6 +705,7 @@ export const doctorEducationConversationHospitalServices: ServiceDefinition[] = 
         createdAt: new Date().toISOString(),
         loading: true
       };
+      const includeHistory = resolveIncludeConversationHistory(request.data?.includeHistory, baseMessages);
       const hadPriorUserTurns = baseMessages.some((message) => message.role === 'user');
       const nextActiveSession: ConversationSession = {
         ...activeSession,

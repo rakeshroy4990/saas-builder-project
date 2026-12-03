@@ -261,7 +261,7 @@ async function filterDoctor(row: Record<string, unknown>): Promise<void> {
 </script>
 
 <template>
-  <div class="space-y-6">
+  <div class="min-w-0 space-y-6">
     <div class="flex flex-wrap items-center justify-between gap-3">
       <div>
         <h2 class="text-xl font-semibold text-ink-900">{{ t('analytics.title') }}</h2>
@@ -294,10 +294,10 @@ async function filterDoctor(row: Record<string, unknown>): Promise<void> {
       <div
         v-for="card in statCards"
         :key="card.key"
-        class="rounded-xl border border-ink-200 bg-white p-4 shadow-sm"
+        class="min-w-0 rounded-xl border border-ink-200 bg-white p-3 shadow-sm sm:p-4"
       >
-        <p class="text-3xl font-bold text-ink-900">{{ card.value }}{{ card.suffix ?? '' }}</p>
-        <p class="text-sm text-ink-600 mt-1">{{ card.label }}</p>
+        <p class="break-words text-2xl font-bold text-ink-900 sm:text-3xl">{{ card.value }}{{ card.suffix ?? '' }}</p>
+        <p class="mt-1 text-sm leading-snug text-ink-600">{{ card.label }}</p>
         <p
           v-if="card.delta != null"
           class="text-xs mt-2"
@@ -309,8 +309,8 @@ async function filterDoctor(row: Record<string, unknown>): Promise<void> {
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-      <div class="lg:col-span-2 rounded-xl border border-ink-200 bg-white p-4">
-        <div class="flex items-center justify-between mb-3">
+      <div class="min-w-0 lg:col-span-2 rounded-xl border border-ink-200 bg-white p-4">
+        <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
           <h3 class="text-sm font-semibold text-ink-800">{{ t('analytics.trendTitle') }}</h3>
           <button type="button" class="text-xs text-ink-500 underline" @click="stackedTrend = !stackedTrend">
             {{ stackedTrend ? t('analytics.stacked') : t('analytics.grouped') }}
@@ -319,8 +319,8 @@ async function filterDoctor(row: Record<string, unknown>): Promise<void> {
         <Bar v-if="dailyTrend.length >= 3" :data="trendChartData" :options="{ responsive: true, plugins: { legend: { position: 'bottom' } } }" />
         <p v-else class="text-sm text-ink-500 py-8 text-center">{{ t('analytics.notEnoughData') }}</p>
       </div>
-      <div class="rounded-xl border border-ink-200 bg-white p-4">
-        <h3 class="text-sm font-semibold text-ink-800 mb-3">{{ t('analytics.outcomesTitle') }}</h3>
+      <div class="min-w-0 rounded-xl border border-ink-200 bg-white p-4">
+        <h3 class="mb-3 text-sm font-semibold text-ink-800">{{ t('analytics.outcomesTitle') }}</h3>
         <Doughnut v-if="donutData.datasets[0].data.length" :data="donutData" :options="{ responsive: true, plugins: { legend: { position: 'bottom' } } }" />
         <p v-else class="text-sm text-ink-500 py-8 text-center">{{ t('analytics.notEnoughData') }}</p>
       </div>

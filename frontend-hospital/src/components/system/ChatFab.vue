@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, onMounted, onUnmounted, ref } from 'vue';
 import { usePopupStore } from '../../store/usePopupStore';
 import { useAppStore } from '../../store/useAppStore';
 import { pinia } from '../../store/pinia';
@@ -33,6 +33,45 @@ const badgeText = computed(() => {
 
 const isChatOpen = computed(() => popupStore.isOpen && popupStore.pageId === 'chat-popup');
 
+/** Hide while a sheet is open or the keyboard is up, so the button never covers a field. */
+const fieldFocused = ref(false);
+let blurTimer = 0;
+
+const isField = (target: EventTarget | null): boolean => {
+  if (!(target instanceof HTMLElement)) return false;
+  const tag = target.tagName;
+  return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target.isContentEditable;
+};
+
+const onFocusIn = (event: FocusEvent) => {
+  if (!isField(event.target)) return;
+  window.clearTimeout(blurTimer);
+  fieldFocused.value = true;
+};
+
+const onFocusOut = () => {
+  window.clearTimeout(blurTimer);
+  blurTimer = window.setTimeout(() => {
+    fieldFocused.value = false;
+  }, 120);
+};
+
+onMounted(() => {
+  document.addEventListener('focusin', onFocusIn);
+  document.addEventListener('focusout', onFocusOut);
+});
+
+onUnmounted(() => {
+  document.removeEventListener('focusin', onFocusIn);
+  document.removeEventListener('focusout', onFocusOut);
+  window.clearTimeout(blurTimer);
+});
+
+const suppressFab = computed(() => {
+  if (isChatOpen.value) return false;
+  return fieldFocused.value || popupStore.isOpen;
+});
+
 const fabAriaLabel = computed(() => {
   const n = incomingSupportRequestCount.value;
   const pending = n > 0 ? `, ${n} pending support ${n === 1 ? 'request' : 'requests'}` : '';
@@ -59,9 +98,10 @@ const onFabClick = () => {
 
 <template>
   <button
+    v-show="!suppressFab"
     id="hospital-chat-fab"
     type="button"
-    class="fixed bottom-6 right-6 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-xl shadow-brand-900/25 ring-4 ring-surface transition hover:-translate-y-0.5 hover:from-brand-600 hover:to-brand-800 focus:outline-none focus-visible:ring-brand-200"
+    class="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-xl shadow-brand-900/25 ring-4 ring-surface transition hover:-translate-y-0.5 hover:from-brand-600 hover:to-brand-800 focus:outline-none focus-visible:ring-brand-200 sm:bottom-6 sm:right-6 sm:h-14 sm:w-14"
     :aria-label="fabAriaLabel"
     @click="onFabClick"
   >

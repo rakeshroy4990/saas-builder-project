@@ -17,7 +17,7 @@ const BTN_SECONDARY =
   'rounded-full border border-brand-200 bg-surface text-brand-700 font-semibold transition hover:border-brand-300 hover:bg-brand-50 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 ' +
   FOCUS_RING;
 const INPUT =
-  'w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-ink-800 placeholder:text-ink-400 transition ' +
+  'box-border min-w-0 w-full max-w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-ink-800 placeholder:text-ink-400 transition ' +
   'focus:border-brand-400 focus:outline-none focus:ring-4 focus:ring-brand-100';
 
 /**
@@ -57,7 +57,7 @@ export function registerStyleTemplates(): void {
   });
   StyleTemplateRegistry.register('system.popup.panel', {
     utilityClasses:
-      'w-[min(96vw,980px)] max-h-[92vh] overflow-y-auto rounded-[28px] border border-line bg-surface p-5 sm:p-6 md:p-8 shadow-2xl shadow-ink-950/20'
+      'box-border w-[min(96vw,980px)] max-w-full max-h-[92dvh] overflow-x-hidden overflow-y-auto rounded-[28px] border border-line bg-surface p-4 sm:p-6 md:p-8 shadow-2xl shadow-ink-950/20'
   });
   StyleTemplateRegistry.register('system.popup.panel.chatWidget', {
     utilityClasses:
@@ -80,7 +80,8 @@ export function registerStyleTemplates(): void {
   });
 
   StyleTemplateRegistry.register('system.toast.shell', {
-    utilityClasses: 'fixed bottom-6 right-6 z-50 rounded-2xl px-5 py-3 text-sm font-medium text-white shadow-tile-hover'
+    utilityClasses:
+      'fixed bottom-24 left-4 right-4 z-[60] max-w-none rounded-2xl px-5 py-3 text-sm font-medium text-white shadow-tile-hover sm:left-auto sm:right-6 sm:max-w-sm'
   });
   StyleTemplateRegistry.register('system.toast.error', {
     background: { color: 'bg-red-700' }
@@ -305,6 +306,13 @@ export function registerStyleTemplates(): void {
   StyleTemplateRegistry.register('hosp.header.menuButtonActive', {
     utilityClasses: `max-w-full rounded-full bg-brand-100 px-3.5 py-2 text-sm font-semibold text-brand-800 ${FOCUS_RING}`
   });
+  /** Phone site menu: one horizontal row, icon with its name underneath. */
+  StyleTemplateRegistry.register('hosp.header.mobileMenuItem', {
+    utilityClasses: `icon-nav inline-flex h-auto w-auto shrink-0 flex-col items-center justify-center gap-0.5 rounded-2xl px-2.5 py-1.5 text-ink-800 transition-colors hover:bg-brand-50 ${FOCUS_RING}`
+  });
+  StyleTemplateRegistry.register('hosp.header.mobileMenuItemActive', {
+    utilityClasses: `icon-nav inline-flex h-auto w-auto shrink-0 flex-col items-center justify-center gap-0.5 rounded-2xl bg-brand-600 px-2.5 py-1.5 text-white ${FOCUS_RING}`
+  });
   StyleTemplateRegistry.register('hosp.header.homeIcon', {
     utilityClasses:
       'relative z-10 inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent p-0 text-ink-700 hover:bg-brand-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/40'
@@ -373,6 +381,11 @@ export function registerStyleTemplates(): void {
   StyleTemplateRegistry.register('hosp.popup.button.disabled', {
     utilityClasses:
       'inline-flex min-w-40 h-12 items-center justify-center rounded-full border border-ink-200 bg-ink-100 px-6 text-base font-semibold text-ink-500 cursor-not-allowed'
+  });
+  /** Same footprint as `hosp.button.secondary`, for pager and toolbar controls. */
+  StyleTemplateRegistry.register('hosp.button.disabled', {
+    utilityClasses:
+      'inline-flex items-center justify-center rounded-full border border-ink-200 bg-ink-100 px-5 py-2.5 text-sm font-semibold text-ink-500 cursor-not-allowed'
   });
   StyleTemplateRegistry.register('hosp.popup.linkButton', {
     utilityClasses: 'text-sm font-semibold text-brand-700 underline decoration-brand-300 underline-offset-4 hover:text-brand-800 hover:decoration-brand-600'
@@ -474,20 +487,20 @@ export function registerStyleTemplates(): void {
     utilityClasses: `${INPUT} min-h-28 resize-y`
   });
   StyleTemplateRegistry.register('hosp.form.inlineRow', {
-    utilityClasses: 'flex items-center gap-3'
+    utilityClasses: 'flex flex-col items-stretch gap-1.5 sm:flex-row sm:items-center sm:gap-3'
   });
   /**
    * Inline row label (register/login popups, etc.). For required fields, append a space and asterisk
    * in the label text, e.g. `Email *` or `Patient Name *` — never `* Email`.
    */
   StyleTemplateRegistry.register('hosp.form.inlineLabel', {
-    utilityClasses: 'w-28 shrink-0 text-sm font-semibold text-ink-800'
+    utilityClasses: 'w-full text-sm font-semibold text-ink-800 sm:w-28 sm:shrink-0'
   });
   StyleTemplateRegistry.register('hosp.form.inlineField', {
-    utilityClasses: 'flex-1'
+    utilityClasses: 'min-w-0 w-full flex-1'
   });
   StyleTemplateRegistry.register('hosp.form.errorText', {
-    utilityClasses: 'ml-[7.75rem] text-sm text-red-700'
+    utilityClasses: 'block text-sm text-red-700 sm:ml-[7.75rem]'
   });
   StyleTemplateRegistry.register('hosp.form.infoText', {
     utilityClasses: 'block text-center text-sm font-bold text-brand-700'
@@ -523,7 +536,7 @@ export function registerStyleTemplates(): void {
   });
   StyleTemplateRegistry.register('hosp.workspace.select', {
     utilityClasses:
-      'min-w-48 rounded-xl border border-line bg-surface px-3.5 py-2.5 text-sm leading-normal text-ink-800 focus:border-brand-400 focus:outline-none focus:ring-4 focus:ring-brand-100'
+      'box-border w-full min-w-0 max-w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-sm leading-normal text-ink-800 focus:border-brand-400 focus:outline-none focus:ring-4 focus:ring-brand-100 sm:w-auto sm:min-w-48'
   });
   StyleTemplateRegistry.register('hosp.workspace.panel', {
     utilityClasses: `${TILE} p-4 sm:p-5`

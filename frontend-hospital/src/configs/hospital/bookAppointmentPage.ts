@@ -302,7 +302,7 @@ export const hospitalBookAppointmentPage: PageConfig = {
               id: 'hospital-book-appt-shell',
               type: 'container',
               config: {
-                styles: { utilityClasses: 'mx-auto max-w-4xl w-full px-4 py-6 sm:px-6' },
+                styles: { utilityClasses: 'mx-auto max-w-4xl w-full min-w-0 py-2 sm:py-6' },
                 children: [
                   {
                     id: 'hospital-book-appt-toolbar',

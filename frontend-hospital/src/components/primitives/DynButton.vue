@@ -1,19 +1,46 @@
 <script setup lang="ts">
 import { computed, type Component } from 'vue';
+import { useI18n } from 'vue-i18n';
 import { BusyIndicatorRegistry } from '@saas-builder/vue-async-ui';
 import { resolveStyle } from '../../core/engine/StyleResolver';
 import { DISABLED_NATIVE_CONTROL_CLASSES } from '../../core/theme/disabledControlChrome';
 import type { ActionConfig } from '../../core/types/ActionConfig';
 import type { StyleConfig } from '../../core/types/StyleConfig';
+import NavGlyph from './NavGlyph.vue';
+
+/** Phone menus: icon plus a short caption. The full name stays on the control for press-and-hold and screen readers. */
+const NAV_ICON_BY_KEY: Record<string, { icon: string; caption: string }> = {
+  'dashboard.nav.appointments': { icon: 'calendar', caption: 'nav.iconCaption.appointments' },
+  'dashboard.nav.analytics': { icon: 'chart', caption: 'nav.iconCaption.analytics' },
+  'dashboard.nav.workingSlots': { icon: 'clock', caption: 'nav.iconCaption.workingSlots' },
+  'dashboard.nav.administration': { icon: 'shield', caption: 'nav.iconCaption.administration' },
+  'dashboard.nav.devices': { icon: 'device', caption: 'nav.iconCaption.devices' },
+  'dashboard.nav.growth': { icon: 'growth', caption: 'nav.iconCaption.growth' },
+  'dashboard.nav.triage': { icon: 'pulse', caption: 'nav.iconCaption.triage' },
+  'dashboard.nav.validatePrescription': { icon: 'clipboard', caption: 'nav.iconCaption.validatePrescription' },
+  'dashboard.nav.recommendedDosage': { icon: 'pill', caption: 'nav.iconCaption.recommendedDosage' },
+  'prescriptions.nav.view': { icon: 'eye', caption: 'nav.iconCaption.viewPrescription' },
+  'prescriptions.nav.upload': { icon: 'upload', caption: 'nav.iconCaption.uploadPrescription' },
+  'nav.profile': { icon: 'user', caption: 'nav.iconCaption.profile' },
+  'nav.inactiveAccount': { icon: 'userOff', caption: 'nav.iconCaption.inactiveAccount' },
+  'nav.dashboard': { icon: 'grid', caption: 'nav.iconCaption.dashboard' },
+  'nav.analytics': { icon: 'chart', caption: 'nav.iconCaption.analytics' },
+  'nav.prescription': { icon: 'file', caption: 'nav.iconCaption.prescription' },
+  'nav.aiDiagnosis': { icon: 'spark', caption: 'nav.iconCaption.aiDiagnosis' }
+};
 
 interface ButtonConfig {
   text?: string;
+  i18nKey?: string;
   /** Shown next to the busy spinner while `actionPending` (defaults to `text` so controls stay readable). */
   pendingLabel?: string;
   /** Icon-only or leading icon when `text` is empty. */
   iconPreset?: 'google' | 'home';
   /** When true, label wraps instead of truncating with an ellipsis (sidebar nav). */
   wrapLabel?: boolean;
+  /** `start` pins the label to the left of a full-width row (phone menus). */
+  alignLabel?: 'start' | 'center';
+  trailingVisual?: 'chevron-down' | 'chevron-right';
   disabled?: boolean;
   hiddenWhenEmptyText?: boolean;
   title?: string;
@@ -26,6 +53,7 @@ interface ButtonConfig {
 }
 
 const props = defineProps<{ config?: ButtonConfig; htmlId?: string }>();
+const { t } = useI18n();
 const emit = defineEmits<{
   action: [event: { action?: ActionConfig; payload?: Record<string, unknown> }];
 }>();
@@ -43,6 +71,23 @@ const classes = computed(() => [
   DISABLED_NATIVE_CONTROL_CLASSES,
   props.config?.actionPending ? 'cursor-wait' : props.config?.iconPreset === 'home' ? 'cursor-pointer' : ''
 ]);
+
+/** Sidebar and phone section chips opt into wrapping via `wrapLabel` or `whitespace-normal`. */
+const labelWraps = computed(
+  () =>
+    Boolean(props.config?.wrapLabel || props.config?.alignLabel === 'start') ||
+    String(classes.value).includes('whitespace-normal')
+);
+
+const navIcon = computed(() => {
+  if (!String(classes.value).includes('icon-nav')) return null;
+  const key = String(props.config?.i18nKey ?? '').trim();
+  return NAV_ICON_BY_KEY[key] ?? null;
+});
+
+const navIconName = computed(() => navIcon.value?.icon ?? '');
+
+const navCaption = computed(() => (navIcon.value ? t(navIcon.value.caption) : ''));
 
 const shouldRender = computed(() => {
   if (!props.config?.hiddenWhenEmptyText) return true;
@@ -76,7 +121,7 @@ const onClick = () => {
     type="button"
     :class="classes"
     :disabled="isDisabled"
-    :title="config?.title"
+    :title="config?.title || (navIconName ? config?.text : undefined)"
     :aria-label="buttonAriaLabel"
     :aria-busy="config?.actionPending ? 'true' : undefined"
     @click="onClick"
@@ -88,7 +133,7 @@ const onClick = () => {
       <component :is="busyIndicator" class="shrink-0" aria-hidden="true" />
       <span
         class="min-w-0 text-left"
-        :class="config?.wrapLabel ? 'whitespace-normal break-words' : 'truncate'"
+        :class="labelWraps ? 'whitespace-normal break-words' : 'truncate'"
       >{{
         String(config?.pendingLabel ?? config?.text ?? 'Please wait…').trim() || 'Please wait…'
       }}</span>
@@ -132,13 +177,35 @@ const onClick = () => {
       </span>
       <span v-if="String(config?.text ?? '').trim().length > 0">{{ config?.text }}</span>
     </span>
-    <span v-else class="inline-flex min-w-0 max-w-full items-center gap-1">
+    <span
+      v-else
+      class="inline-flex min-w-0 max-w-full items-center gap-1"
+      :class="
+        navIconName
+          ? 'flex-col items-center gap-0.5 lg:w-full lg:flex-row lg:justify-start lg:gap-1 lg:text-left'
+          : labelWraps
+            ? 'w-full justify-start text-left'
+            : ''
+      "
+    >
+      <NavGlyph v-if="navIconName" :name="navIconName" class="shrink-0 lg:hidden" />
+      <span
+        v-if="navIconName"
+        class="whitespace-nowrap text-[10px] font-semibold leading-none lg:hidden"
+        aria-hidden="true"
+      >{{ navCaption }}</span>
       <span
         class="min-w-0"
-        :class="config?.wrapLabel ? 'whitespace-normal break-words text-left' : 'truncate'"
+        :class="
+          navIconName
+            ? 'sr-only lg:not-sr-only lg:inline lg:whitespace-normal lg:break-words lg:text-left'
+            : labelWraps
+              ? 'whitespace-normal break-words text-left'
+              : 'truncate'
+        "
       >{{ config?.text ?? '' }}</span>
       <svg
-        v-if="config?.trailingVisual === 'chevron-down'"
+        v-if="!navIconName && config?.trailingVisual === 'chevron-down'"
         class="h-4 w-4 shrink-0 text-ink-500 opacity-80"
         viewBox="0 0 20 20"
         fill="currentColor"
@@ -147,6 +214,19 @@ const onClick = () => {
         <path
           fill-rule="evenodd"
           d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.24 4.5a.75.75 0 01-1.08 0L5.25 8.27a.75.75 0 01.02-1.06z"
+          clip-rule="evenodd"
+        />
+      </svg>
+      <svg
+        v-else-if="!navIconName && config?.trailingVisual === 'chevron-right'"
+        class="ml-auto h-4 w-4 shrink-0 text-ink-400"
+        viewBox="0 0 20 20"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path
+          fill-rule="evenodd"
+          d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z"
           clip-rule="evenodd"
         />
       </svg>

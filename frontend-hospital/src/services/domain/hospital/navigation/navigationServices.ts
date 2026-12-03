@@ -12,8 +12,9 @@ import { ServiceRegistry } from '../../../../core/registry/ServiceRegistry';
 import { runDashboardInitIfPresent } from './runDashboardInitIfPresent';
 import { apiClient } from '../../../http/apiClient';
 
-function resolveHeaderMenuOpenState(responsive: Record<string, unknown>): boolean {
-  return responsive.headerMenuOpen !== false;
+/** Phone site menu stays closed until the menu button opens it, and closes again on navigation. */
+function resolveHeaderMenuOpenState(_responsive: Record<string, unknown>): boolean {
+  return false;
 }
 
 /** Stop working-slots spinner/state from leaking into other dashboard tabs. */
@@ -232,7 +233,7 @@ export const navigationHospitalServices: ServiceDefinition[] = [
     execute: async () => {
       const appStore = useAppStore(pinia);
       const responsive = (appStore.getData('hospital', 'ResponsiveUiState') ?? {}) as Record<string, unknown>;
-      const currentOpen = responsive.headerMenuOpen !== false;
+      const currentOpen = responsive.headerMenuOpen === true;
       const next = !currentOpen;
       appStore.setData('hospital', 'ResponsiveUiState', { ...responsive, headerMenuOpen: next });
       return ok();

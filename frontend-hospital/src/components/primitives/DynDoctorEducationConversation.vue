@@ -24,6 +24,7 @@ import {
 } from '../../services/domain/hospital/education/educationClinicalAttachments';
 import { resolveStyle } from '../../core/engine/StyleResolver';
 import DynDoctorEducationPrescriptionSimilarity from './DynDoctorEducationPrescriptionSimilarity.vue';
+import { canSubmitEducationQuestion } from '../../services/domain/hospital/education/educationConversationTurn';
 
 type QueryTab = 'books' | 'prescription';
 type ConversationFigure = {
@@ -502,8 +503,18 @@ async function submitConversation(
   }
 ) {
   const value = String(question ?? conversationDraft.value).trim();
+  if (
+    !canSubmitEducationQuestion({
+      explicitQuestion: question,
+      draft: conversationDraft.value,
+      loading: conversationLoading.value,
+      readingPrescription: prescriptionReading.value,
+      bypassComposerGate: opts?.bypassComposerGate
+    })
+  ) {
+    return;
+  }
   if (!value) return;
-  if (!opts?.bypassComposerGate && !canSendComposer.value) return;
   if (readClinicalAttachments().length > 1 && !opts?.skipSequenceModal) {
     await openAttachmentSequenceModal();
     return;
@@ -520,15 +531,18 @@ async function submitConversation(
   if (hadAttachments) {
     writeClinicalAttachments([]);
   }
+  const payload: Record<string, unknown> = {
+    question: value,
+    retrievalQuestion,
+    userDisplayContent,
+    autoAttachmentPrompt: value === autoQuestion && hadAttachments
+  };
+  if (opts?.includeHistory === true) {
+    payload.includeHistory = true;
+  }
   await execute({
     actionId: 'submit-doctor-education-conversation',
-    data: {
-      question: value,
-      retrievalQuestion,
-      userDisplayContent,
-      autoAttachmentPrompt: value === autoQuestion && hadAttachments,
-      includeHistory: Boolean(opts?.includeHistory)
-    }
+    data: payload
   });
 }
 
@@ -1118,7 +1132,8 @@ function threadPreviewLine(message: ConversationMessage | undefined): string {
                         v-for="followUp in educationAssistantFollowUps(message)"
                         :key="followUp"
                         type="button"
-                        class="rounded-full border border-trust-200 bg-white px-3 py-1.5 text-xs font-semibold text-trust-800 transition hover:bg-trust-50"
+                        class="cursor-pointer rounded-full border border-trust-200 bg-white px-3 py-1.5 text-xs font-semibold text-trust-800 transition hover:bg-trust-50 disabled:cursor-not-allowed disabled:opacity-50"
+                        :disabled="conversationLoading || prescriptionReading"
                         @click="submitConversation(followUp, { includeHistory: true })"
                       >
                         {{ followUp }}

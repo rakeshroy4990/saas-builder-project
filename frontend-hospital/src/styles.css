@@ -69,6 +69,11 @@ body {
   color: var(--brand-text-primary, #2b2320);
 }
 
+/* Phone browsers: native file controls have a large intrinsic width. */
+input[type='file'] {
+  max-width: 100%;
+}
+
 /*
  * Hindi UI: devanagari-friendly face only. Do not increase root font-size here — `lang="hi"` is set on
  * `<html>`, and Tailwind sizing uses `rem`, so even ~105% reads as a global “zoom” vs English.

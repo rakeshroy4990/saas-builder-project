@@ -103,17 +103,42 @@ const hospitalPublicHeader: ComponentDefinition = {
               id: 'hospital-public-header-mobile-menu-slot',
               type: 'container',
               config: {
-                styles: { utilityClasses: 'w-10 shrink-0 flex items-center justify-center' },
+                styles: { utilityClasses: 'w-11 shrink-0 flex items-center justify-center' },
                 children: [
                   {
                     id: 'hospital-public-header-mobile-menu-toggle-left',
                     type: 'button',
+                    condition: {
+                      expression: 'headerMenuOpen !== true',
+                      mappings: {
+                        headerMenuOpen: { packageName: 'hospital', key: 'ResponsiveUiState', property: 'headerMenuOpen' }
+                      }
+                    },
                     config: {
                       text: '☰',
                       titleI18nKey: 'nav.menu',
                       styles: {
                         utilityClasses:
-                          'inline-flex h-9 w-9 items-center justify-center rounded-full bg-brand-50 text-sm font-semibold text-brand-800 hover:bg-brand-100 lg:invisible'
+                          'inline-flex h-11 w-11 items-center justify-center rounded-full bg-brand-50 text-lg font-semibold text-brand-800 hover:bg-brand-100 lg:invisible'
+                      },
+                      click: { actionId: 'toggle-header-menu' }
+                    }
+                  },
+                  {
+                    id: 'hospital-public-header-mobile-menu-close-left',
+                    type: 'button',
+                    condition: {
+                      expression: 'headerMenuOpen === true',
+                      mappings: {
+                        headerMenuOpen: { packageName: 'hospital', key: 'ResponsiveUiState', property: 'headerMenuOpen' }
+                      }
+                    },
+                    config: {
+                      text: '✕',
+                      titleI18nKey: 'nav.closeMenu',
+                      styles: {
+                        utilityClasses:
+                          'inline-flex h-11 w-11 items-center justify-center rounded-full bg-brand-100 text-lg font-semibold text-brand-800 hover:bg-brand-200 lg:invisible'
                       },
                       click: { actionId: 'toggle-header-menu' }
                     }
@@ -529,7 +554,7 @@ const hospitalPublicHeader: ComponentDefinition = {
                             layout: { type: 'flex', flex: ['flex', 'flex-col', 'items-stretch', 'gap-1'] },
                             styles: {
                               utilityClasses:
-                                'absolute left-0 top-[calc(100%+6px)] z-30 min-w-44 rounded-2xl border border-line bg-surface p-1.5 shadow-tile-hover'
+                                'absolute right-0 top-[calc(100%+6px)] z-30 min-w-44 rounded-2xl border border-line bg-surface p-1.5 shadow-tile-hover'
                             },
                             children: [
                               {
@@ -613,13 +638,16 @@ const hospitalPublicMobileMenu: ComponentDefinition = {
   id: 'hospital-public-mobile-menu-panel',
   type: 'container',
   condition: {
-    expression: 'headerMenuOpen !== false',
+    expression: 'headerMenuOpen === true',
     mappings: {
       headerMenuOpen: { packageName: 'hospital', key: 'ResponsiveUiState', property: 'headerMenuOpen' }
     }
   },
   config: {
-    styles: { utilityClasses: 'lg:hidden flex flex-col gap-1 rounded-2xl border border-line bg-surface p-2 shadow-tile' },
+    styles: {
+      utilityClasses:
+        'lg:hidden flex min-w-0 flex-row flex-nowrap items-center gap-1 overflow-x-auto overscroll-x-contain rounded-2xl border border-line bg-surface p-1.5 shadow-tile [-webkit-overflow-scrolling:touch]'
+    },
     children: [
       {
         id: 'hospital-public-mobile-menu-dashboard-active',
@@ -627,7 +655,9 @@ const hospitalPublicMobileMenu: ComponentDefinition = {
         condition: dashboardNavActive,
         config: {
           i18nKey: 'nav.dashboard',
-          styles: { styleTemplate: 'hosp.header.menuButtonActive' },
+          styles: { styleTemplate: 'hosp.header.mobileMenuItemActive' },
+          alignLabel: 'start',
+          trailingVisual: 'chevron-right',
           click: { actionId: 'open-dashboard-home' }
         }
       },
@@ -637,7 +667,9 @@ const hospitalPublicMobileMenu: ComponentDefinition = {
         condition: dashboardNavInactive,
         config: {
           i18nKey: 'nav.dashboard',
-          styles: { styleTemplate: 'hosp.header.menuButton' },
+          styles: { styleTemplate: 'hosp.header.mobileMenuItem' },
+          alignLabel: 'start',
+          trailingVisual: 'chevron-right',
           click: { actionId: 'open-dashboard-home' }
         }
       },
@@ -647,7 +679,9 @@ const hospitalPublicMobileMenu: ComponentDefinition = {
         condition: staffAnalyticsNavActive,
         config: {
           i18nKey: 'nav.analytics',
-          styles: { styleTemplate: 'hosp.header.menuButtonActive' },
+          styles: { styleTemplate: 'hosp.header.mobileMenuItemActive' },
+          alignLabel: 'start',
+          trailingVisual: 'chevron-right',
           click: { actionId: 'open-dashboard-analytics' }
         }
       },
@@ -657,7 +691,9 @@ const hospitalPublicMobileMenu: ComponentDefinition = {
         condition: staffAnalyticsNavInactive,
         config: {
           i18nKey: 'nav.analytics',
-          styles: { styleTemplate: 'hosp.header.menuButton' },
+          styles: { styleTemplate: 'hosp.header.mobileMenuItem' },
+          alignLabel: 'start',
+          trailingVisual: 'chevron-right',
           click: { actionId: 'open-dashboard-analytics' }
         }
       },
@@ -672,7 +708,9 @@ const hospitalPublicMobileMenu: ComponentDefinition = {
         },
         config: {
           i18nKey: 'nav.prescription',
-          styles: { styleTemplate: 'hosp.header.menuButtonActive' },
+          styles: { styleTemplate: 'hosp.header.mobileMenuItemActive' },
+          alignLabel: 'start',
+          trailingVisual: 'chevron-right',
           click: {
             actionId: 'set-prescription-header-active',
             onSuccess: { actionType: 'navigate', navigate: { packageName: 'hospital', pageId: 'prescriptions' } }
@@ -690,7 +728,9 @@ const hospitalPublicMobileMenu: ComponentDefinition = {
         },
         config: {
           i18nKey: 'nav.prescription',
-          styles: { styleTemplate: 'hosp.header.menuButton' },
+          styles: { styleTemplate: 'hosp.header.mobileMenuItem' },
+          alignLabel: 'start',
+          trailingVisual: 'chevron-right',
           click: {
             actionId: 'set-prescription-header-active',
             onSuccess: { actionType: 'navigate', navigate: { packageName: 'hospital', pageId: 'prescriptions' } }
@@ -709,8 +749,13 @@ const hospitalPublicMobileMenu: ComponentDefinition = {
         },
         config: {
           i18nKey: 'nav.aiDiagnosis',
-          styles: { styleTemplate: 'hosp.header.menuButtonActive' },
-          click: { actionType: 'navigate', navigate: { packageName: 'hospital', pageId: 'doctor-education' } }
+          styles: { styleTemplate: 'hosp.header.mobileMenuItemActive' },
+          alignLabel: 'start',
+          trailingVisual: 'chevron-right',
+          click: {
+            actionId: 'set-education-header-active',
+            onSuccess: { actionType: 'navigate', navigate: { packageName: 'hospital', pageId: 'doctor-education' } }
+          }
         }
       },
       {
@@ -725,7 +770,9 @@ const hospitalPublicMobileMenu: ComponentDefinition = {
         },
         config: {
           i18nKey: 'nav.aiDiagnosis',
-          styles: { styleTemplate: 'hosp.header.menuButton' },
+          styles: { styleTemplate: 'hosp.header.mobileMenuItem' },
+          alignLabel: 'start',
+          trailingVisual: 'chevron-right',
           click: {
             actionId: 'set-education-header-active',
             onSuccess: { actionType: 'navigate', navigate: { packageName: 'hospital', pageId: 'doctor-education' } }
@@ -848,7 +895,7 @@ export function hospitalSiteFooter(
       id: `${footerRootId}-legal-row`,
       type: 'container',
       config: {
-        layout: { type: 'flex', flex: ['flex', 'justify-center', 'items-center', 'flex-wrap', 'gap-3', 'pt-2'] },
+        layout: { type: 'flex', flex: ['flex', 'w-full', 'min-w-0', 'flex-col', 'items-center', 'justify-center', 'gap-2', 'pt-2', 'sm:flex-row', 'sm:flex-wrap', 'sm:gap-3'] },
         children: legalChildren
       }
     });

@@ -233,10 +233,27 @@ def _is_flashcard_generation_task(query: str) -> bool:
     return "flashcard" in ql and "summary" in ql and "cards" in ql
 
 
-def _build_prompt(query: str, chunks: list[dict], audience: str = "layman") -> str:
+def _prior_dialogue_block(prior_dialogue: str | None) -> str:
+    """Empty when this is the first turn, so existing prompts stay unchanged."""
+    text = str(prior_dialogue or "").strip()
+    if not text:
+        return ""
+    return (
+        "PRIOR CONVERSATION (same thread — answer the new question in this context; do not start a new case):\n"
+        f"{text}\n\n"
+    )
+
+
+def _build_prompt(
+    query: str,
+    chunks: list[dict],
+    audience: str = "layman",
+    prior_dialogue: str = "",
+) -> str:
     context = "\n\n".join(
         [f"[Source: {c['source_file']}, Page {c['page_num']}]\n{c['text']}" for c in chunks]
     )
+    prior = _prior_dialogue_block(prior_dialogue)
     if audience == "expert":
         if _is_flashcard_generation_task(query):
             return f"""You are a medical education assistant for healthcare professionals.
@@ -254,7 +271,7 @@ Output plain text only. Do not wrap the response in JSON or markdown code fences
 CONTEXT:
 {context}
 
-QUESTION:
+{prior}QUESTION:
 {query}
 
 YOUR RESPONSE:"""
@@ -288,7 +305,7 @@ Return strict JSON only (no markdown, no prose outside JSON) with this shape:
 CONTEXT:
 {context}
 
-QUESTION: {query}
+{prior}QUESTION: {query}
 
 ANSWER:"""
     return f"""You are a medical information assistant for patients.
@@ -321,7 +338,7 @@ Return strict JSON only (no markdown, no prose outside JSON) with this shape:
 CONTEXT:
 {context}
 
-QUESTION: {query}
+{prior}QUESTION: {query}
 
 ANSWER:"""
 
@@ -531,11 +548,17 @@ def _finalize_answer(raw: str, query: str, chunks: list[dict], audience: str) ->
     return _coerce_structured_output(raw, audience)
 
 
-def _build_stream_plain_prompt(query: str, chunks: list[dict], audience: str) -> str:
+def _build_stream_plain_prompt(
+    query: str,
+    chunks: list[dict],
+    audience: str,
+    prior_dialogue: str = "",
+) -> str:
     """Prompt for token streaming: prose answer, then machine-readable follow-ups line."""
     context = "\n\n".join(
         [f"[Source: {c['source_file']}, Page {c['page_num']}]\n{c['text']}" for c in chunks]
     )
+    prior = _prior_dialogue_block(prior_dialogue)
     if audience == "expert":
         guide = """You are a medical information assistant for healthcare professionals.
 Use ONLY the CONTEXT for clinical facts. Be structured and detailed.
@@ -558,7 +581,7 @@ If CONTEXT is insufficient, say so briefly, still emit the marker and array."""
 CONTEXT:
 {context}
 
-QUESTION:
+{prior}QUESTION:
 {query}
 
 YOUR RESPONSE:"""
@@ -665,8 +688,13 @@ def finalize_streamed_llm_raw(raw: str, query: str, chunks: list[dict], audience
     return {"answer": body.strip(), "follow_up_questions": follow_list}
 
 
-def answer_with_context(query: str, chunks: list[dict], audience: str = "layman") -> dict:
-    prompt = _build_prompt(query, chunks, audience=audience)
+def answer_with_context(
+    query: str,
+    chunks: list[dict],
+    audience: str = "layman",
+    prior_dialogue: str = "",
+) -> dict:
+    prompt = _build_prompt(query, chunks, audience=audience, prior_dialogue=prior_dialogue)
     LOG.info(
         "[RAG][LLM] provider=%s model=%s audience=%s query_len=%s chunks=%s prompt_chars=%s",
         LLM_PROVIDER,

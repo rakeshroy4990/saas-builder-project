@@ -16,7 +16,7 @@ export const hospitalTriagePage: PageConfig = {
         id: 'hospital-triage-main',
         type: 'container',
         config: {
-          styles: { utilityClasses: 'w-full flex-1 min-h-0 px-4 py-6 sm:px-6' },
+          styles: { utilityClasses: 'w-full min-w-0 flex-1 min-h-0 py-2 sm:py-4' },
           children: [
             {
               id: 'hospital-triage-inner',

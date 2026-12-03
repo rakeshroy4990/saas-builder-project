@@ -1,6 +1,7 @@
 import type { ConditionConfig } from '../../core/types/ComponentDefinition';
 import type { PageConfig } from '../../core/types/PageConfig';
 import { hospitalPublicChromeTop, hospitalSiteFooter } from './hospitalPublicChrome';
+import { sectionNavItemActive, sectionNavItemInactive, sectionNavShell } from './sectionNavStyles';
 
 const profileNavButtonActive = (section: string) => ({
   expression: `String(activeSection ?? '') === '${section}'`,
@@ -43,13 +44,13 @@ export const hospitalProfilePage: PageConfig = {
               id: 'hospital-profile-inner',
               type: 'container',
               config: {
-                styles: { utilityClasses: 'w-full flex-1 min-h-0 px-4 py-6 sm:px-6' },
+                styles: { utilityClasses: 'w-full min-w-0 flex-1 min-h-0 py-2 sm:py-4' },
                 children: [
                   {
                     id: 'hospital-profile-content-shell',
                     type: 'container',
                     config: {
-                      layout: { type: 'grid', grid: ['grid', 'grid-cols-12', 'gap-4', 'items-start'] },
+                      layout: { type: 'grid', grid: ['grid', 'min-w-0', 'grid-cols-12', 'gap-4', 'items-start'] },
                       styles: { utilityClasses: 'w-full flex-1 min-h-0' },
                       children: [
                         {
@@ -58,7 +59,7 @@ export const hospitalProfilePage: PageConfig = {
                           config: {
                             styles: {
                               utilityClasses:
-                                'col-span-12 md:col-span-2 rounded-2xl border border-line bg-surface p-2.5 space-y-1 shadow-tile'
+                                sectionNavShell
                             },
                             children: [
                               {
@@ -69,7 +70,7 @@ export const hospitalProfilePage: PageConfig = {
                                   i18nKey: 'nav.profile',
                                   styles: {
                                     utilityClasses:
-                                      'w-full rounded-full bg-brand-600 px-4 py-2.5 text-left text-sm font-semibold text-white shadow-sm shadow-brand-900/10'
+                                      sectionNavItemActive
                                   },
                                   click: { actionId: 'set-profile-page-section', data: { section: 'profile' } }
                                 }
@@ -82,7 +83,7 @@ export const hospitalProfilePage: PageConfig = {
                                   i18nKey: 'nav.profile',
                                   styles: {
                                     utilityClasses:
-                                      'w-full rounded-full px-4 py-2.5 text-left text-sm font-medium text-ink-700 transition-colors hover:bg-brand-50 hover:text-brand-800'
+                                      sectionNavItemInactive
                                   },
                                   click: { actionId: 'set-profile-page-section', data: { section: 'profile' } }
                                 }
@@ -95,7 +96,7 @@ export const hospitalProfilePage: PageConfig = {
                                   i18nKey: 'nav.inactiveAccount',
                                   styles: {
                                     utilityClasses:
-                                      'w-full rounded-full bg-brand-600 px-4 py-2.5 text-left text-sm font-semibold text-white shadow-sm shadow-brand-900/10'
+                                      sectionNavItemActive
                                   },
                                   click: { actionId: 'set-profile-page-section', data: { section: 'inactive' } }
                                 }
@@ -108,7 +109,7 @@ export const hospitalProfilePage: PageConfig = {
                                   i18nKey: 'nav.inactiveAccount',
                                   styles: {
                                     utilityClasses:
-                                      'w-full rounded-full px-4 py-2.5 text-left text-sm font-medium text-ink-700 transition-colors hover:bg-brand-50 hover:text-brand-800'
+                                      sectionNavItemInactive
                                   },
                                   click: { actionId: 'set-profile-page-section', data: { section: 'inactive' } }
                                 }
@@ -122,7 +123,7 @@ export const hospitalProfilePage: PageConfig = {
                           config: {
                             styles: {
                               utilityClasses:
-                                'col-span-12 md:col-span-10 rounded-2xl border border-line bg-surface p-4 sm:p-6 shadow-tile space-y-4'
+                                'col-span-12 min-w-0 lg:col-span-10 rounded-2xl border border-line bg-surface p-4 sm:p-6 shadow-tile space-y-4'
                             },
                             children: [
                               {

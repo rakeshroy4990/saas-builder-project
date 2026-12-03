@@ -1,4 +1,5 @@
 import type { ComponentDefinition } from '../../core/types/ComponentDefinition';
+import { sectionNavItemActive, sectionNavItemInactive } from './sectionNavStyles';
 
 const doctorRoleMappings = {
   role: { packageName: 'hospital', key: 'AuthSession', property: 'role' }
@@ -28,10 +29,8 @@ function navClickChain(tab: string) {
 }
 
 function dashboardNavButtons(tab: string, i18nKey: string): ComponentDefinition[] {
-  const activeClasses =
-    'w-full rounded-full bg-brand-600 px-4 py-2.5 text-left text-sm font-semibold text-white shadow-sm shadow-brand-900/10';
-  const inactiveClasses =
-    'w-full rounded-full px-4 py-2.5 text-left text-sm font-medium text-ink-700 transition-colors hover:bg-brand-50 hover:text-brand-800';
+  const activeClasses = sectionNavItemActive;
+  const inactiveClasses = sectionNavItemInactive;
 
   return [
     {

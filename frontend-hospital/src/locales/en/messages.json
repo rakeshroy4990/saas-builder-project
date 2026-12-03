@@ -1,6 +1,7 @@
 {
   "nav": {
     "menu": "Menu",
+    "closeMenu": "Close menu",
     "home": "Home",
     "dashboard": "Dashboard",
     "analytics": "Clinic Analytics",
@@ -16,7 +17,25 @@
     "accountMenuTitle": "Account menu — profile, account status, sign out",
     "language": "Language",
     "languageHint": "Select interface language",
-    "account": "Account"
+    "account": "Account",
+    "iconCaption": {
+      "appointments": "Visits",
+      "analytics": "Analytics",
+      "workingSlots": "Schedule",
+      "administration": "Admin",
+      "devices": "Devices",
+      "growth": "Growth",
+      "triage": "Symptoms",
+      "validatePrescription": "Check Rx",
+      "recommendedDosage": "Dosage",
+      "viewPrescription": "View",
+      "uploadPrescription": "Upload",
+      "profile": "Profile",
+      "inactiveAccount": "Inactive",
+      "dashboard": "Dashboard",
+      "prescription": "Rx",
+      "aiDiagnosis": "AI"
+    }
   },
   "notifications": {
     "title": "Notifications",

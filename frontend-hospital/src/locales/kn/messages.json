@@ -1,6 +1,7 @@
 {
   "nav": {
     "menu": "ಮೆನು",
+    "closeMenu": "ಮೆನು ಮುಚ್ಚಿ",
     "home": "ಮುಖಪುಟ",
     "dashboard": "ಡ್ಯಾಶ್‌ಬೋರ್ಡ್",
     "analytics": "ಕ್ಲಿನಿಕ್ ವಿಶ್ಲೇಷಣೆ",
@@ -16,7 +17,25 @@
     "accountMenuTitle": "ಖಾತೆ ಮೆನು — ಪ್ರೊಫೈಲ್, ಖಾತೆ ಸ್ಥಿತಿ, ಸೈನ್ ಔಟ್",
     "language": "ಭಾಷೆ",
     "languageHint": "ಇಂಟರ್ಫೇಸ್ ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ",
-    "account": "ಖಾತೆ"
+    "account": "ಖಾತೆ",
+    "iconCaption": {
+      "appointments": "ಭೇಟಿ",
+      "analytics": "ವಿಶ್ಲೇಷಣೆ",
+      "workingSlots": "ವೇಳಾಪಟ್ಟಿ",
+      "administration": "ನಿರ್ವಹಣೆ",
+      "devices": "ಸಾಧನ",
+      "growth": "ಬೆಳವಣಿಗೆ",
+      "triage": "ಲಕ್ಷಣ",
+      "validatePrescription": "ಪರಿಶೀಲನೆ",
+      "recommendedDosage": "ಡೋಸ್",
+      "viewPrescription": "ನೋಡಿ",
+      "uploadPrescription": "ಅಪ್‌ಲೋಡ್",
+      "profile": "ಪ್ರೊಫೈಲ್",
+      "inactiveAccount": "ನಿಷ್ಕ್ರಿಯ",
+      "dashboard": "ಡ್ಯಾಶ್",
+      "prescription": "ಔಷಧ",
+      "aiDiagnosis": "ಎಐ"
+    }
   },
   "notifications": {
     "title": "ಅಧಿಸೂಚನೆಗಳು",

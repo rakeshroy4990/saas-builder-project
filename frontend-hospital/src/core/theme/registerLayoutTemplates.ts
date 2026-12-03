@@ -176,7 +176,7 @@ export function registerLayoutTemplates(): void {
       'bg-canvas',
       'px-4',
       'pt-4',
-      'pb-0',
+      'pb-[max(6rem,env(safe-area-inset-bottom))]',
       'sm:px-6',
       'sm:pt-6',
       'md:px-8',
@@ -188,7 +188,7 @@ export function registerLayoutTemplates(): void {
     flex: [
       'flex',
       'flex-col',
-      'gap-3',
+      'gap-2',
       'min-w-0',
       'md:flex-row',
       'md:items-center',
@@ -198,10 +198,10 @@ export function registerLayoutTemplates(): void {
       'z-20'
     ]
   });
-  /** Hamburger + logo/title on one row (shell may stay `flex-col` on small screens). */
+  /** Hamburger + logo/title on one row; account actions sit on the next row until md. */
   LayoutTemplateRegistry.register('hosp.header.lead', {
     type: 'flex',
-    flex: ['flex', 'flex-row', 'items-center', 'gap-3', 'min-w-0', 'w-full', 'md:w-auto', 'md:flex-1']
+    flex: ['flex', 'flex-row', 'items-center', 'gap-2', 'min-w-0', 'w-full', 'md:w-auto', 'md:flex-1']
   });
   LayoutTemplateRegistry.register('hosp.header.brand', {
     type: 'flex',
@@ -228,16 +228,12 @@ export function registerLayoutTemplates(): void {
       'min-w-0',
       'w-full',
       'flex-row',
-      'flex-nowrap',
+      'flex-wrap',
       'items-center',
-      'justify-start',
+      'justify-end',
       'gap-2',
-      'sm:gap-3',
-      'self-start',
       'md:w-auto',
-      'md:shrink-0',
-      'md:self-auto',
-      'md:justify-end'
+      'md:shrink-0'
     ]
   });
   LayoutTemplateRegistry.register('hosp.hero.section', {

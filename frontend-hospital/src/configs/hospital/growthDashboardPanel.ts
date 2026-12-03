@@ -1,4 +1,5 @@
 import type { ComponentDefinition } from '../../core/types/ComponentDefinition';
+import { sectionNavItemActive, sectionNavItemInactive } from './sectionNavStyles';
 
 export function growthPanelContentChildren(idPrefix: string): ComponentDefinition[] {
   return [
@@ -33,10 +34,8 @@ export const hospitalDashboardGrowthPanel: ComponentDefinition = {
 
 /** Left menu active/inactive pair for Growth tab on main dashboard (patients only). */
 export function dashboardGrowthNavButtons(): ComponentDefinition[] {
-  const activeClasses =
-    'w-full rounded-full bg-brand-600 px-4 py-2.5 text-left text-sm font-semibold text-white shadow-sm shadow-brand-900/10';
-  const inactiveClasses =
-    'w-full rounded-full px-4 py-2.5 text-left text-sm font-medium text-ink-700 transition-colors hover:bg-brand-50 hover:text-brand-800';
+  const activeClasses = sectionNavItemActive;
+  const inactiveClasses = sectionNavItemInactive;
 
   const clickChain = {
     actionId: 'require-hospital-dashboard-session',
